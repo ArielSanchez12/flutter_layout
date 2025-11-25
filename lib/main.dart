@@ -7,32 +7,58 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String appTitle = 'Flutter layout demo';
+    const String appTitle = 'Lugares turísticos de Quito';
     return MaterialApp(
       title: appTitle,
       home: Scaffold(
-        appBar: AppBar(title: const Text(appTitle)),
+        appBar: AppBar(
+          title: const Text(appTitle),
+          centerTitle: true, // Centra el título del AppBar
+        ),
         body: const SingleChildScrollView(
           child: Column(
             children: [
-              ImageSection(
-                image: 'images/lake.jpg',
-                ),
+              SizedBox(height: 16), // Espacio antes de la primera sección
               TitleSection(
-                name: 'Oeschinen Lake Campground',
-                location: 'Kandersteg, Switzerland',
+                name: 'Centro Histórico',
+                location: 'Quito, Ecuador',
               ),
-              ButtonSection(),
-              TextSection(
-                description:
-                    'Lake Oeschinen lies at the foot of the Blüemlisalp in the '
-                    'Bernese Alps. Situated 1,578 meters above sea level, it '
-                    'is one of the larger Alpine Lakes. A gondola ride from '
-                    'Kandersteg, followed by a half-hour walk through pastures '
-                    'and pine forest, leads you to the lake, which warms to 20 '
-                    'degrees Celsius in the summer. Activities enjoyed here '
-                    'include rowing, and riding the summer toboggan run.',
+              ImageSection(
+                image: 'images/centro-historico.jpg',
+                ),
+              SizedBox(height: 24), // Espacio entre fotos
+              TitleSection(
+                name: 'Mitad del mundo',
+                location: 'Quito, Ecuador',
               ),
+              ImageSection(
+                image: 'images/mitad-del-mundo.JPG',
+                ),
+              SizedBox(height: 24),
+              TitleSection(
+                name: 'Teleférico',
+                location: 'Quito, Ecuador',
+              ),
+              ImageSection(
+                image: 'images/teleferico.jpg',
+                ),
+              SizedBox(height: 24),
+              TitleSection(
+                name: 'La Basílica',
+                location: 'Quito, Ecuador',
+              ),
+              ImageSection(
+                image: 'images/la-basilica.jpeg',
+                ),
+              SizedBox(height: 24),
+              TitleSection(
+                name: 'Panecillo',
+                location: 'Quito, Ecuador',
+              ),
+              ImageSection(
+                image: 'images/panecillo.jpg',
+                ),
+              SizedBox(height: 16), // Espacio al final
             ],
           ),
         ),
@@ -51,28 +77,19 @@ class TitleSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(32),
-      child: Row(
+      child: Column(
         children: [
-          Expanded(
-            /*1*/
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /*2*/
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    name,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-                Text(location, style: TextStyle(color: Colors.grey[500])),
-              ],
-            ),
+          Text(
+            name,
+            textAlign: TextAlign.center, // Centra el nombre
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
-          /*3*/
-          Icon(Icons.star, color: Colors.red[500]),
-          const Text('41'),
+          const SizedBox(height: 8),
+          Text(
+            location,
+            textAlign: TextAlign.center, // Centra la ubicación
+            style: TextStyle(color: Colors.grey[500]),
+          ),
         ],
       ),
     );
